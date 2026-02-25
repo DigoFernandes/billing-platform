@@ -32,9 +32,9 @@ public class Customer {
     @Column(nullable = false, length = 20)
     private CustomerStatus status;
 
-    @Column(nullable = false)
+    @Column(name = "created_at", nullable = false, updatable = false, insertable = false)
     private OffsetDateTime createdAt;
 
-    @Column(nullable = false)
+    @Column(name = "updated_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime updatedAt;
 }

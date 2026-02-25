@@ -5,7 +5,7 @@ ALTER TABLE customers
 --garante atualização caso já tenha dados sem os timestamps
 UPDATE customers
 SET created_at = COALESCE(created_at, now()),
-    updated_at = COALESCE(updated_at, now());
+    updated_at = COALESCE(updated_at, now())
 WHERE created_at IS NULL OR updated_at IS NULL;
 -- função para atualizar updated_at
 CREATE OR REPLACE FUNCTION set_updated_at()
